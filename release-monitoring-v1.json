@@ -1,0 +1,899 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": { "type": "grafana", "uid": "-- Grafana --" },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "target": { "limit": 100, "matchAny": true, "tags": [], "type": "dashboard" },
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": 161,
+  "links": [],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "id": 1,
+      "panels": [],
+      "title": "Cohort Overview",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [],
+          "noValue": "0",
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 1 },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": { "calcs": ["last"], "fields": "", "values": false },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "count(metabase_info_build{env=\"$deployment_environment\", app_version=~\"$mb_version\", namespace=~\"$cohort_ns\"})",
+          "legendFormat": "Instances",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Instances in cohort",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "hideFrom": { "legend": false, "tooltip": false, "viz": false } },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 4, "y": 1 },
+      "id": 3,
+      "options": {
+        "legend": { "displayMode": "list", "placement": "right", "showLegend": true, "values": ["value"] },
+        "pieType": "pie",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "sort": "desc",
+        "tooltip": { "hideZeros": false, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "count by (app_version) (metabase_info_build{env=\"$deployment_environment\", app_version=~\"$mb_version\", namespace=~\"$cohort_ns\"})",
+          "instant": true,
+          "legendFormat": "{{app_version}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Version distribution",
+      "type": "piechart"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 5 },
+      "id": 27,
+      "panels": [],
+      "title": "Upgrade Health",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "description": "Heap OOM events from Loki recording rules, stacked by image version tag.\n\n\u26a0\ufe0f NOT filtered by cohort. Uses a recording rule (metabase:from_logs:heap_oom) with complex cross-source joins to kube_pod_container_info. Always shows data across all instances. The version breakdown is baked into the query via image tag extraction.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 50,
+            "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": { "type": "linear" },
+            "showPoints": "never",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": { "group": "A", "mode": "normal" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 80 }] },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 6 },
+      "id": 28,
+      "options": {
+        "legend": { "calcs": ["sum", "lastNotNull"], "displayMode": "table", "placement": "right", "showLegend": true, "sortBy": "Name", "sortDesc": true },
+        "tooltip": { "hideZeros": false, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "expr": "sum by (tag) (\n  count_over_time(metabase:from_logs:heap_oom[1h])\n  * on (namespace) group_left(tag)\n  topk by (namespace) (1,\n    group by (namespace, tag) (\n      label_replace(\n        last_over_time(kube_pod_container_info{cluster=~\"metabase-1|prod-prod-.*\", pod=~\"hosting.+\", container=\"metabase\"}[5m]),\n        \"tag\", \"$1\", \"image\", \".*:(.*)\"\n      )\n    )\n  )\n) / 5",
+          "interval": "1h",
+          "legendFormat": "{{tag}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Heap OOM Count by Version (Stacked)",
+      "transformations": [{ "id": "sortBy", "options": { "fields": {}, "sort": [{ "desc": false, "field": "Time" }] } }],
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "fe5u34cnlu3uod" },
+      "description": "Composite instance health sourced directly from Harbormaster.\n\n\u26a0\ufe0f NOT filtered by Upgrade Day or Cohort Instances variables. This panel always shows all upgrade days for the selected Release. The cohort filters only affect Prometheus/Loki panels.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "lineWidth": 1,
+            "scaleDistribution": { "type": "linear" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 80 }] }
+        },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "Total" }, "properties": [{ "id": "color", "value": { "fixedColor": "dark-blue", "mode": "fixed" } }] },
+          { "matcher": { "id": "byName", "options": "No Healthcheck" }, "properties": [{ "id": "color", "value": { "fixedColor": "yellow", "mode": "fixed" } }] },
+          { "matcher": { "id": "byName", "options": "Unhealthy" }, "properties": [{ "id": "color", "value": { "fixedColor": "red", "mode": "fixed" } }] }
+        ]
+      },
+      "gridPos": { "h": 9, "w": 19, "x": 0, "y": 14 },
+      "id": 25,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.97,
+        "fullHighlight": false,
+        "groupWidth": 0.7,
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "normal",
+        "tooltip": { "hideZeros": false, "mode": "single", "sort": "none" },
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "dataset": "harbormaster_prod",
+          "datasource": { "type": "grafana-postgresql-datasource", "uid": "fe5u34cnlu3uod" },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "-- Composite health by day instances were upgraded to release $release\n-- Source: Harbormaster PostgreSQL (uid: fe5u34cnlu3uod)\n--\n-- Performance: pre-computes the small set of known version tags from\n-- metabase_version, then uses IN instead of regex on JSON extraction.\n--\n-- Health tiers:\n--   Healthy            /api/health returned 200 {\"status\":\"ok\"}\n--   Unhealthy          /api/health failed (non-200, timeout, conn refused, etc.)\n--   Stopped/Suspended  instance intentionally not running\n--   Deleted            instance was deleted or soft-deleted\n--   No Data            no healthcheck rows exist for this instance\n\nWITH target_versions AS (\n  -- Small lookup: all version_tags for this major release\n  -- e.g. 'v1.60.1', 'v1.60.2', etc.\n  SELECT version_tag\n  FROM public.metabase_version\n  WHERE major_version = ${release:text}\n),\nversion_upgrades AS (\n  -- First successful upgrade TO a target version, per instance\n  -- Uses IN against known tags instead of regex\n  SELECT DISTINCT ON (hia.hosted_instance_id)\n    hia.hosted_instance_id,\n    date_trunc('day', hia.created_at) AS upgrade_day\n  FROM public.hosted_instance_action hia\n  WHERE hia.action_name = 'update-hosted-instance-metabase-version!'\n    AND hia.result_code = 'ok'\n    AND hia.submarine_response::jsonb->'spec'->'image'->>'version'\n        IN (SELECT version_tag FROM target_versions)\n  ORDER BY hia.hosted_instance_id, hia.created_at ASC\n),\nlatest_health AS (\n  -- Most recent healthcheck row per instance (records state transitions only)\n  SELECT DISTINCT ON (hosted_instance_id)\n    hosted_instance_id,\n    healthy\n  FROM public.hosted_instance_healthcheck\n  ORDER BY hosted_instance_id, created_at DESC\n)\nSELECT\n  vu.upgrade_day AS \"time\",\n  COUNT(*) FILTER (\n    WHERE hi.status NOT IN ('deleted', 'soft-deleted', 'stopped', 'suspended')\n      AND lh.healthy = true\n  ) AS \"Healthy\",\n  COUNT(*) FILTER (\n    WHERE hi.status NOT IN ('deleted', 'soft-deleted', 'stopped', 'suspended')\n      AND lh.healthy = false\n  ) AS \"Unhealthy\",\n  COUNT(*) FILTER (\n    WHERE hi.status IN ('stopped', 'suspended')\n  ) AS \"Stopped/Suspended\",\n  COUNT(*) FILTER (\n    WHERE hi.status IN ('deleted', 'soft-deleted')\n  ) AS \"Deleted\",\n  COUNT(*) FILTER (\n    WHERE hi.status NOT IN ('deleted', 'soft-deleted', 'stopped', 'suspended')\n      AND lh.healthy IS NULL\n  ) AS \"No Data\"\nFROM version_upgrades vu\nJOIN public.hosted_instance hi\n  ON hi.id = vu.hosted_instance_id\nLEFT JOIN latest_health lh\n  ON lh.hosted_instance_id = vu.hosted_instance_id\nGROUP BY vu.upgrade_day\nORDER BY vu.upgrade_day ASC;",
+          "refId": "A",
+          "sql": { "columns": [{ "parameters": [], "type": "function" }], "groupBy": [{ "property": { "type": "string" }, "type": "groupBy" }], "limit": 50 }
+        }
+      ],
+      "title": "Instance Health by Upgrade Day (v$release)",
+      "type": "barchart"
+    },
+    {
+      "gridPos": { "h": 9, "w": 5, "x": 19, "y": 14 },
+      "id": 26,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "Based on when instances were upgraded to release `$release`.\n\n## Health Tiers\n\n- **Healthy** \u2014 `/api/health` returned 200 `{\"status\":\"ok\"}`\n- **Unhealthy** \u2014 `/api/health` failed (non-200, timeout, conn refused, etc.)\n- **Stopped/Suspended** \u2014 instance intentionally not running\n- **Deleted** \u2014 instance was deleted or soft-deleted\n- **No Data** \u2014 no healthcheck rows exist for this instance\n\n---\n\u26a0\ufe0f This chart queries Harbormaster directly and always shows **all** upgrade days for the selected Release. It does **not** respond to the Upgrade Day or Cohort Instances filters.",
+        "mode": "markdown"
+      },
+      "pluginVersion": "12.3.1",
+      "title": "Composite Health by Day",
+      "type": "text"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 23 },
+      "id": 10,
+      "panels": [],
+      "title": "Error Rates (5m window)",
+      "type": "row"
+    },
+    {
+      "gridPos": { "h": 3, "w": 24, "x": 0, "y": 24 },
+      "id": 29,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "### \u26a0\ufe0f Cohort filter coverage\nMost panels below are filtered by **Upgrade Day** (cohort) and **Version**. Exceptions:\n- **Error Log Count** \u2014 filtered by cohort (namespace) but **not by version**. Loki logs don't carry an app version label, so this shows errors from all versions running on the selected instances.\n- **AppDb Deadlock** \u2014 **not filtered** by cohort or version. Uses CloudWatch RDS logs which can't be joined to instance namespaces.\n- **Heap OOM Count by Version** (in Upgrade Health section above) \u2014 **not filtered** by cohort. Uses a recording rule with complex cross-source joins; always shows all instances, broken down by version tag.",
+        "mode": "markdown"
+      },
+      "pluginVersion": "12.3.1",
+      "title": "",
+      "transparent": true,
+      "type": "text"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "description": "Rate of OOMKilled container terminations, per instance in cohort.\nUses kube_pod_container_status_last_terminated_reason (kube-state-metrics v2).\n\n\u2705 Cohort filter: Responds to Upgrade Day / Cohort Instances.\n\u2705 Version filter: Via namespace join to metabase_info_build.\n\u26a0\ufe0f Note: the OOMKilled termination reason can persist from a prior version if the pod hasn't fully cycled.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "pods", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 0.05 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 27 },
+      "id": 13,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "sum(\n  kube_pod_container_status_last_terminated_reason{env=\"$deployment_environment\", namespace=~\"$cohort_ns\", container=\"metabase\", reason=\"OOMKilled\"}\n  * on(namespace) group_left()\n  (max by(namespace) (metabase_info_build{env=\"$deployment_environment\", app_version=~\"$mb_version\"}) * 0 + 1)\n)",
+          "legendFormat": "pods with OOM termination",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Pods Currently in OOM State",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "description": "Rate of container terminations excluding OOMKilled, per instance in cohort.\nUses kube_pod_container_status_last_terminated_reason (kube-state-metrics v2).\n\n\u2705 Cohort filter: Responds to Upgrade Day / Cohort Instances.\n\u2705 Version filter: Via namespace join to metabase_info_build.\n\u26a0\ufe0f Note: termination reasons can persist across version transitions.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "pods", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 0.1 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 27 },
+      "id": 12,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "sum by (reason) (\n  kube_pod_container_status_last_terminated_reason{env=\"$deployment_environment\", namespace=~\"$cohort_ns\", container=\"metabase\", reason!=\"OOMKilled\"}\n  * on(namespace) group_left()\n  (max by(namespace) (metabase_info_build{env=\"$deployment_environment\", app_version=~\"$mb_version\"}) * 0 + 1)\n)",
+          "legendFormat": "{{reason}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Pods Currently in Error State (excl. OOM)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "description": "Number of databases with health check failure (healthy=false), per instance in cohort.\nNote: The metabase_database_status metric uses a 'healthy' label, not 'status'.\n\n\u2705 Cohort filter: Responds to Upgrade Day / Cohort Instances.\n\u2705 Version filter: Filtered by app_version.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "unhealthy databases", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 0.1 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 35 },
+      "id": 15,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "sum(metabase_database_status{env=\"$deployment_environment\", healthy=\"false\", app_version=~\"$mb_version\", namespace=~\"$cohort_ns\"})",
+          "legendFormat": "db connection failures/instance",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Database Connection Failure",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "description": "Rate of 5xx HTTP responses from Jetty, per instance in cohort.\n\n\u2705 Cohort filter: Responds to Upgrade Day / Cohort Instances.\n\u2705 Version filter: Filtered by app_version.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "5xx responses", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 0.01 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 35 },
+      "id": 18,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "sum(increase(jetty_responses_total{env=\"$deployment_environment\", code=\"5xx\", app_version=~\"$mb_version\", namespace=~\"$cohort_ns\"}[5m]))",
+          "legendFormat": "5xx/instance/sec",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "5xx Response",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "description": "Rate of notification send errors, per instance in cohort.\n\n\u2705 Cohort filter: Responds to Upgrade Day / Cohort Instances.\n\u2705 Version filter: Filtered by app_version.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "notification errors", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 0.01 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 43 },
+      "id": 21,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "sum(increase(metabase_notification_send_error_total{env=\"$deployment_environment\", app_version=~\"$mb_version\", namespace=~\"$cohort_ns\"}[5m]))",
+          "legendFormat": "notification errors/instance/sec",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Notification Error",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "description": "Rate of CSV upload failures, per instance in cohort.\n\n\u2705 Cohort filter: Responds to Upgrade Day / Cohort Instances.\n\u2705 Version filter: Filtered by app_version.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "upload errors", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 0.01 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 43 },
+      "id": 22,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "sum(increase(metabase_csv_upload_failed_total{env=\"$deployment_environment\", app_version=~\"$mb_version\", namespace=~\"$cohort_ns\"}[5m]))",
+          "legendFormat": "csv upload failures/instance/sec",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Upload CSV Error",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "description": "Rate of transform job failures, per instance in cohort.\nFalls back to 0 when no transform metrics exist.\n\n\u2705 Cohort filter: Responds to Upgrade Day / Cohort Instances.\n\u2705 Version filter: Filtered by app_version.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "transform errors", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 0.01 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 51 },
+      "id": 23,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "sum(increase(metabase_transforms_job_runs_failed_total{env=\"$deployment_environment\", app_version=~\"$mb_version\", namespace=~\"$cohort_ns\"}[5m])) or vector(0)",
+          "legendFormat": "transform failures/instance/sec",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Transform Execution Error",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "loki", "uid": "FQTzEdlnz" },
+      "description": "Rate of ERROR level log lines from Loki.\n\n\u2705 Cohort filter: Filtered by namespace (responds to Upgrade Day / Cohort Instances).\n\u274c Version filter: Loki logs do not carry an app_version label. Error counts include ALL versions running on the selected instances.\n\nUses Loki for error count. Loki k8s streams lack an 'env' label; uses 'cluster' label to filter by environment.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "error logs", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 10 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 51 },
+      "id": 24,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "loki", "uid": "FQTzEdlnz" },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({namespace=~\"$cohort_ns\", container=\"metabase\", cluster=~\".*$deployment_environment.*\"} |= \"ERROR\" [5m]))",
+          "legendFormat": "errors",
+          "queryType": "range",
+          "refId": "A"
+        }
+      ],
+      "title": "Error Log Count (all versions)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "description": "Database sync failures (5m increase). Metric: metabase_sync_failures_total. or vector(0) fallback while staging-only.\n\n\u2705 Cohort filter: Responds to Upgrade Day / Cohort Instances.\n\u2705 Version filter: Filtered by app_version.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "sync failures", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 0.01 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 59 },
+      "id": 16,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "sum(increase(metabase_sync_failures_total{env=\"$deployment_environment\", app_version=~\"$mb_version\", namespace=~\"$cohort_ns\"}[5m])) or vector(0)",
+          "legendFormat": "sync failures",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Sync Failure",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "description": "Unhandled API errors (5m increase). Metric: metabase_api_unhandled_errors_total. or vector(0) fallback while staging-only.\n\n\u2705 Cohort filter: Responds to Upgrade Day / Cohort Instances.\n\u2705 Version filter: Filtered by app_version.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "unhandled errors", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 0.01 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 59 },
+      "id": 17,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "sum(increase(metabase_api_unhandled_errors_total{env=\"$deployment_environment\", app_version=~\"$mb_version\", namespace=~\"$cohort_ns\"}[5m])) or vector(0)",
+          "legendFormat": "unhandled API errors",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Unhandled API Error",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "description": "Frontend rendering errors (5m increase). Metric: metabase_frontend_errors_total. or vector(0) fallback while staging-only.\n\n\u2705 Cohort filter: Responds to Upgrade Day / Cohort Instances.\n\u2705 Version filter: Filtered by app_version.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "FE errors", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 0.01 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 67 },
+      "id": 19,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "sum(increase(metabase_frontend_errors_total{env=\"$deployment_environment\", app_version=~\"$mb_version\", namespace=~\"$cohort_ns\"}[5m])) or vector(0)",
+          "legendFormat": "frontend errors",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "FE Rendering Failure",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+      "description": "Export/download errors (5m increase). Metric: metabase_export_errors_total. or vector(0) fallback while staging-only.\n\n\u2705 Cohort filter: Responds to Upgrade Day / Cohort Instances.\n\u2705 Version filter: Filtered by app_version.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "export errors", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 0.01 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 67 },
+      "id": 20,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+          "editorMode": "code",
+          "expr": "sum(increase(metabase_export_errors_total{env=\"$deployment_environment\", app_version=~\"$mb_version\", namespace=~\"$cohort_ns\"}[5m])) or vector(0)",
+          "legendFormat": "export errors",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Download Export Error",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "loki", "uid": "FQTzEdlnz" },
+      "description": "Rate of AppDb deadlocks detected in RDS CloudWatch logs.\n\n\u26a0\ufe0f NOT filtered by cohort or version. CloudWatch log group names (hosting-app-data-svl-*) do not map to k8s namespaces, so the Upgrade Day and Cohort Instances filters have no effect on this panel.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text",
+            "axisLabel": "deadlocks", "axisPlacement": "auto", "barAlignment": 0, "barWidthFactor": 0.6,
+            "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none",
+            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
+            "insertNulls": false, "lineInterpolation": "linear", "lineWidth": 2, "pointSize": 5,
+            "scaleDistribution": { "type": "linear" }, "showPoints": "never", "showValues": false,
+            "spanNulls": false, "stacking": { "group": "A", "mode": "none" },
+            "thresholdsStyle": { "mode": "off" }
+          },
+          "mappings": [],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": 0 }, { "color": "red", "value": 1 }] }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 75 },
+      "id": 11,
+      "interval": "5m",
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "hideZeros": true, "mode": "multi", "sort": "desc" }
+      },
+      "pluginVersion": "12.3.1",
+      "targets": [
+        {
+          "datasource": { "type": "loki", "uid": "FQTzEdlnz" },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({__aws_cloudwatch_log_group=~\"/aws/rds/cluster/hosting-app-data-svl-.+-prod/postgresql\", __extra_env=\"$deployment_environment\"} |= \"deadlock\" [5m]))",
+          "legendFormat": "deadlocks",
+          "queryType": "range",
+          "refId": "A"
+        }
+      ],
+      "title": "AppDb Deadlock (all versions)",
+      "type": "timeseries"
+    }
+  ],
+  "preload": false,
+  "refresh": "1m",
+  "schemaVersion": 42,
+  "tags": ["metabase", "releases", "monitoring"],
+  "templating": {
+    "list": [
+      {
+        "current": { "text": "prod", "value": "prod" },
+        "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+        "includeAll": false,
+        "label": "Environment",
+        "name": "deployment_environment",
+        "options": [],
+        "query": "label_values(kube_pod_container_info{namespace=~\"hosting.+\"}, env)",
+        "refresh": 2,
+        "type": "query"
+      },
+      {
+        "allValue": ".+",
+        "current": { "text": "59", "value": "59" },
+        "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+        "definition": "label_values(metabase_info_build{env=\"$deployment_environment\"}, app_version)",
+        "includeAll": true,
+        "label": "Release",
+        "name": "release",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(metabase_info_build{env=\"$deployment_environment\"}, app_version)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "/v1\\.(\\d+)\\./",
+        "sort": 4,
+        "type": "query"
+      },
+      {
+        "current": { "text": "All", "value": "$__all" },
+        "datasource": { "type": "prometheus", "uid": "muNTZvfnz" },
+        "definition": "label_values(metabase_info_build{env=\"$deployment_environment\", app_version=~\".*$release.*\"}, app_version)",
+        "includeAll": true,
+        "label": "Version",
+        "multi": true,
+        "name": "mb_version",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(metabase_info_build{env=\"$deployment_environment\", app_version=~\".*$release.*\"}, app_version)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "regex": "",
+        "sort": 4,
+        "type": "query"
+      },
+      {
+        "allValue": "all",
+        "current": { "text": "All", "value": "$__all" },
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "fe5u34cnlu3uod" },
+        "definition": "",
+        "description": "Select the day instances were first upgraded to the selected release. Drives the Cohort Instances dropdown. Only affects Prometheus and Loki panels \u2014 the HM-based 'Instance Health by Upgrade Day' chart is independent.",
+        "includeAll": true,
+        "label": "Upgrade Day",
+        "name": "cohort_day",
+        "options": [],
+        "query": "SELECT DISTINCT\n  date_trunc('day', hia.created_at)::date AS __text,\n  date_trunc('day', hia.created_at)::date::text AS __value\nFROM public.hosted_instance_action hia\nJOIN public.metabase_version mv\n  ON hia.submarine_response::jsonb->'spec'->'image'->>'version' = mv.version_tag\nWHERE hia.action_name = 'update-hosted-instance-metabase-version!'\n  AND hia.result_code = 'ok'\n  AND mv.major_version = ${release:text}\nORDER BY 1 DESC",
+        "refresh": 2,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "allValue": "hosting-.+",
+        "current": { "text": "All", "value": "$__all" },
+        "datasource": { "type": "grafana-postgresql-datasource", "uid": "fe5u34cnlu3uod" },
+        "definition": "",
+        "description": "Instances in the selected upgrade cohort. Filters Prometheus/Loki panels by namespace. Does NOT affect: AppDb Deadlock (CloudWatch), Heap OOM by Version (recording rule), or Instance Health by Upgrade Day (Harbormaster).",
+        "includeAll": true,
+        "label": "Cohort Instances",
+        "multi": true,
+        "name": "cohort_ns",
+        "options": [],
+        "query": "SELECT DISTINCT\n  hi.dns_alias AS __text,\n  'hosting-' || hia.hosted_instance_id::text AS __value\nFROM public.hosted_instance_action hia\nJOIN public.metabase_version mv\n  ON hia.submarine_response::jsonb->'spec'->'image'->>'version' = mv.version_tag\nJOIN public.hosted_instance hi\n  ON hi.id = hia.hosted_instance_id\nWHERE hia.action_name = 'update-hosted-instance-metabase-version!'\n  AND hia.result_code = 'ok'\n  AND mv.major_version = ${release:text}\n  AND hi.deleted_at IS NULL\n  AND ('${cohort_day}' = 'all'\n       OR date_trunc('day', hia.created_at)::date = '${cohort_day}'::date)\nORDER BY hi.dns_alias",
+        "refresh": 2,
+        "sort": 0,
+        "type": "query"
+      }
+    ]
+  },
+  "time": { "from": "now-24h", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Release Monitoring",
+  "uid": "release-monitoring-v1",
+  "version": 22,
+  "weekStart": ""
+}
